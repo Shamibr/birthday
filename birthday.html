@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>عيد ميلاد سعيد 🎉</title>
+  <style>
+    :root{
+      --bg1:#1e1b4b;  /* بنفسجي غامق */
+      --bg2:#5829a6;  /* بنفسجي فاتح */
+      --accent:#ffd166; /* ذهبي */
+      --card:#ffffff;
+      --text:#1a1a1a;
+      --soft:#ffffffcc;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: "Tahoma", system-ui, -apple-system,Segoe UI,Roboto,Arial,sans-serif;background: radial-gradient(1200px 800px at 70% -10%, var(--bg2), var(--bg1));color:#fff;overflow-x:hidden;}
+    .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:20px;padding:24px 16px 64px}
+    header{margin-top:8px;text-align:center}
+    h1{margin:0 0 6px;font-size:clamp(24px,4vw,40px);line-height:1.2}
+    .sub{opacity:.9;font-size:clamp(14px,2.2vw,18px)}
+    .card{
+      width:min(980px,95vw);
+      background:linear-gradient(180deg,#ffffffee,#ffffffdd 70%,#ffffffcc);
+      color:var(--text);
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 10px 40px #00000055, inset 0 0 0 1px #ffffffaa;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero{
+      display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between
+    }
+    .hero-left{flex:1 1 320px}
+    .hero-right{flex:1 1 280px}
+    .name{font-weight:700;color:#8b5cf6;font-size:clamp(18px,3vw,24px)}
+    .cta{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+    button{
+      border:0;border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer;
+      background:#8b5cf6;color:#fff;box-shadow:0 6px 16px #8b5cf655;transition:.2s transform,.2s box-shadow
+    }
+    button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #8b5cf666}
+    .ghost{background:#f1efff;color:#5b21b6}
+    .label{display:inline-block;padding:6px 10px;background:#f3e8ff;color:#5b21b6;border-radius:999px;font-size:13px;margin-bottom:8px}
+
+    .timeline{margin:6px 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .timeline label{background:#f3e8ff;color:#5b21b6;padding:6px 10px;border-radius:999px}
+    .timeline input[type="range"]{width:220px}
+    .timeline-controls button{
+      padding:8px 12px;border:0;border-radius:10px;background:#f59e0b;color:#3b2700;cursor:pointer
+    }
+
+    .gallery{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+      gap:10px;margin-top:10px
+    }
+    .gallery img{
+      width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid #00000010;filter:saturate(1.05) contrast(1.02)
+    }
+
+    .hidden{display:none}
+    .msg{
+      background: #fff7ed;border:1px dashed #f59e0b;color:#7a5200;
+      border-radius:14px;padding:16px;margin-top:16px;font-size:17px;line-height:1.7
+    }
+    .footer-note{text-align:center;opacity:.85;margin-top:14px;font-size:14px;color:#ffffffcc}
+
+    /* مؤثر لمعان */
+    .shine{
+      position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;
+      background: conic-gradient(from 200deg at 70% -10%, #ffffff77 0 15%, transparent 15% 35%, #ffffff55 35% 36%, transparent 36% 65%, #ffffff33 65% 66%, transparent 66% 100%);
+      mix-blend-mode:soft-light;opacity:.8
+    }
+
+    /* قلوب/بالونات تطير */
+    .floating{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .heart,.balloon{position:absolute;font-size:20px;opacity:.8;animation: floatUp linear forwards;filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));}
+    @keyframes floatUp{
+      from{transform:translateY(120vh) translateX(var(--x,0));opacity:.0}
+      10%{opacity:.9}
+      to{transform:translateY(-20vh) translateX(calc(var(--x,0) + 20px));opacity:0}
+    }
+
+    /* مشغّل الصوت */
+    .audio-bar{display:flex;align-items:center;gap:10px;margin-top:8px}
+    .audio-bar button{background:#f59e0b;color:#3b2700}
+    audio{width:100%}
+
+    /* دردشة */
+    .chat-box{margin-top:18px;border:1px solid #00000012;border-radius:14px;overflow:hidden;background:#fff;}
+    .chat-header{background:#f3e8ff;color:#5b21b6;padding:10px 14px;font-weight:700}
+    .chat-log{max-height:260px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fafafa}
+    .bubble{max-width:75%;padding:10px 12px;border-radius:12px;line-height:1.5;font-size:15px;box-shadow:0 2px 8px #00000012;border:1px solid #00000010}
+    .bubble.me{align-self:flex-end;background:#eef2ff;border-color:#c7d2fe}
+    .bubble.you{align-self:flex-start;background:#fff7ed;border-color:#fde68a}
+    .time{display:block;font-size:12px;opacity:.7;margin-top:4px}
+    .chat-input{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #00000012}
+    .chat-input input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+    .chat-input button{padding:10px 14px;border:0;border-radius:10px;background:#8b5cf6;color:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <!-- مؤثرات تطاير -->
+  <div class="floating" id="floating"></div>
+
+  <div class="wrap">
+    <header>
+      <h1>عيد ميلاد سعيد يا <span class="name"><!-- TODO: الاسم -->حبيبتي نور</span> 🎂✨</h1>
+      <div class="sub">اليوم نحتفل بقلبك الجميل… وهذه هدية بسيطة من برمجة يديّ 💜</div>
+    </header>
+
+    <section class="card">
+      <div class="shine"></div>
+
+      <div class="hero">
+        <div class="hero-left">
+          <span class="label">هدية رقمية 🎁</span>
+          <p>
+            اضغطي الزر بالأسفل، وافتحي هديتك… ستظهر رسالة صغيرة من القلب،
+            ومعها مفاجآت لطيفة 💖
+          </p>
+
+          <div class="cta">
+            <button id="openBtn">افتح الهدية 🎁</button>
+            <button class="ghost" id="toggleSfx">كتم/تشغيل الصوت 🔊</button>
+          </div>
+
+          <div class="audio-bar">
+            <!-- TODO: ضع ملف أغنية عيد ميلاد بجانب الملف أو غيّر المسار -->
+            <audio id="music" preload="auto" src="happy-birthday.mp3" controls class="hidden"></audio>
+          </div>
+
+          <!-- الرسالة المخفية -->
+          <div id="secret" class="msg hidden">
+            <!-- TODO: عدّل النص كما تحب -->
+            يا <strong class="name">نور</strong>…  
+            كل سنة وأنتِ أجمل هدايا حياتي. شكرًا لأنكِ تملئين أيامي حبًّا ودفئًا.  
+            أتمنى لكِ سنة مليئة بالصحة والفرح والنجاحات — وأعدك أن أبقى
+            دائمًا بجانبك 💛  
+            <br>أحبك اليوم، وغدًا، ودائمًا.
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- الشريط الزمني فوق المعرض -->
+          <div class="timeline">
+            <label for="yearRange">الشريط الزمني: <strong id="yearLabel">الكل</strong></label>
+            <!-- TODO: اضبط min/max حسب سنوات ذكرياتك -->
+            <input type="range" id="yearRange" min="2021" max="2025" step="1" value="2025">
+            <div class="timeline-controls">
+              <button type="button" id="showAllYears">عرض الكل</button>
+            </div>
+          </div>
+
+          <div class="label">ذكرياتنا 📸</div>
+          <div class="gallery" id="gal">
+            <!-- TODO: غيّر مسارات الصور وضع لكل صورة data-year -->
+            <img src="photo1.jpg" alt="ذكرى 1" data-year="2021">
+            <img src="photo2.jpg" alt="ذكرى 2" data-year="2022">
+            <img src="photo3.jpg" alt="ذكرى 3" data-year="2023">
+            <img src="photo4.jpg" alt="ذكرى 4" data-year="2024">
+          </div>
+        </div>
+      </div>
+
+      <!-- دردشة الذكريات -->
+     <div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <span>دردشة ذكرياتنا 💬</span>
+    <button type="button" id="clearChat" class="mini-btn">حذف الدردشة</button>
+  </div>
+
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-input" id="chatForm">
+          <input type="text" id="chatMsg" placeholder="اكتب ذكرى قصيرة أو رسالة حب..." required>
+          <button type="submit">إرسال</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="footer-note">صُنعت بحب 💜 باستخدام HTML + CSS + JavaScript</div>
+  </div>
+
+  <script>
+    // عناصر عامة
+    const openBtn = document.getElementById('openBtn');
+    const secret  = document.getElementById('secret');
+    const floating = document.getElementById('floating');
+    const music = document.getElementById('music');
+    const toggleSfx = document.getElementById('toggleSfx');
+
+    // توليد مؤثرات طائرة
+    const EMOJIS = ['💜','💖','🎈','💗','💘','🎈','💞','💓'];
+    let sfxEnabled = true;
+
+    function rand(min,max){ return Math.random()*(max-min)+min }
+    function spawnFloaters(count=18, speed=14){
+      for(let i=0;i<count;i++){
+        const el = document.createElement('div');
+        const isBalloon = Math.random() < 0.45;
+        el.className = isBalloon ? 'balloon' : 'heart';
+        el.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+        const left = rand(0,100);
+        const size = rand(18,38);
+        const dur  = rand(speed*0.7, speed*1.3);
+        el.style.left = left+'vw';
+        el.style.fontSize = size+'px';
+        el.style.animationDuration = dur+'s';
+        el.style.setProperty('--x', (Math.random()*40-20) + 'px');
+        floating.appendChild(el);
+        setTimeout(()=> el.remove(), dur*1000);
+      }
+    }
+    // تشغيل خفيف عند بداية الصفحة ودورات متتالية
+    spawnFloaters(24, 18);
+    setInterval(()=> spawnFloaters(10, 18), 4000);
+
+    // صوت نقر لطيف (WebAudio بدون ملف)
+    const clickBeepCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function tinyBeep(){
+      if(!sfxEnabled) return;
+      const o = clickBeepCtx.createOscillator();
+      const g = clickBeepCtx.createGain();
+      o.type='triangle';
+      o.frequency.value=660;
+      g.gain.setValueAtTime(0.0001, clickBeepCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.15, clickBeepCtx.currentTime+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, clickBeepCtx.currentTime+0.18);
+      o.connect(g).connect(clickBeepCtx.destination);
+      o.start();
+      o.stop(clickBeepCtx.currentTime+0.2);
+    }
+
+    // فتح الهدية
+    openBtn.addEventListener('click', async () => {
+      tinyBeep();
+      secret.classList.remove('hidden');
+      try{
+        music.classList.remove('hidden');
+        await music.play();
+      }catch(e){ /* بعض المتصفحات تمنع التشغيل — لا مشكلة */ }
+      spawnFloaters(40, 12);
+      openBtn.disabled = true;
+      openBtn.textContent = '😍 هدية مفتوحة';
+    });
+
+    // كتم/تشغيل الصوت
+    toggleSfx.addEventListener('click', ()=>{
+      sfxEnabled = !sfxEnabled;
+      if(music){
+        if(music.muted){ music.muted = false; toggleSfx.textContent='كتم/تشغيل الصوت 🔊'; }
+        else { music.muted = true; toggleSfx.textContent='الصوت مكتوم 🔇'; }
+      }
+      tinyBeep();
+    });
+
+    // --- الشريط الزمني لتصفية الصور ---
+    const yearRange = document.getElementById('yearRange');
+    const yearLabel = document.getElementById('yearLabel');
+    const showAllYearsBtn = document.getElementById('showAllYears');
+    const galleryImgs = Array.from(document.querySelectorAll('#gal img'));
+
+    function applyYearFilter(y){
+      galleryImgs.forEach(img=>{
+        const iy = img.getAttribute('data-year');
+        img.style.display = (!y || iy==y) ? '' : 'none';
+      });
+    }
+    yearRange?.addEventListener('input', ()=>{
+      const y = yearRange.value;
+      yearLabel.textContent = y;
+      applyYearFilter(y);
+    });
+    showAllYearsBtn?.addEventListener('click', ()=>{
+      yearLabel.textContent = 'الكل';
+      applyYearFilter(null);
+    });
+
+    // --- دردشة الذكريات مع حفظ محلي ---
+    const CHAT_KEY = 'birthday_chat_v1';
+    const chatLog = document.getElementById('chatLog');
+    const chatForm = document.getElementById('chatForm');
+    const chatMsg  = document.getElementById('chatMsg');
+
+    function seedChat(){
+      const has = localStorage.getItem(CHAT_KEY);
+      if(has) return;
+      const now = new Date();
+      const seed = [
+        {who:'you', text:'ما هي أجمل لحظة بيننا؟ ✨', t: now.getTime()-86400000},
+        {who:'me',  text:'أول مرة التقينا… ومن وقتها وقلبي مطمّن 💜', t: now.getTime()-86000000},
+      ];
+      localStorage.setItem(CHAT_KEY, JSON.stringify(seed));
+    }
+    function loadChat(){
+      const data = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
+      chatLog.innerHTML = '';
+      for(const m of data){
+        const b = document.createElement('div');
+        b.className = 'bubble ' + (m.who==='me'?'me':'you');
+        const time = new Date(m.t||Date.now()).toLocaleString('ar-EG');
+        b.innerHTML = `${escapeHtml(m.text)}<span class="time">${time}</span>`;
+        chatLog.appendChild(b);
+      }
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    function saveChat(who,text){
+      const data = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
+      data.push({who, text, t: Date.now()});
+      localStorage.setItem(CHAT_KEY, JSON.stringify(data));
+    }
+    function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+    seedChat();
+    loadChat();
+
+    chatForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const txt = chatMsg.value.trim();
+      if(!txt) return;
+      saveChat('me', txt);
+      chatMsg.value = '';
+      loadChat();
+      // رد تلقائي لطيف
+      setTimeout(()=>{
+        const replies = ['يا سلام على الذكرى 💖','أحبك أكثر 🌹','خلينا نكتبها بدفترنا 📝'];
+        saveChat('you', replies[Math.floor(Math.random()*replies.length)]);
+        loadChat();
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
